@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Generated Results — AdCraft AI{% endblock %}
+{% block page_title %}Advertisement Results{% endblock %}
+
+{% block content %}
+<div class="saas-card mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h4 class="fw-bold mb-1">Results for "{{ form_data.product_name }}" ({{ form_data.platform }})</h4>
+            <p class="text-muted small mb-0">
+                <strong>Platform Tone:</strong> {{ best_variant.platform_tone }} &bull;
+                <strong>Note:</strong> Estimated CTR Score is a rule-based content attractiveness score (0–100), not a real campaign prediction model.
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('ab_testing') }}" class="btn btn-outline-primary btn-sm">
+                <i class="fa-solid fa-flask me-1"></i> Open A/B Studio
+            </a>
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom btn-sm">
+                <i class="fa-solid fa-rotate-right me-1"></i> Regenerate / New Ad
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for v in variants %}
+    <div class="col-lg-4">
+        <div class="saas-card h-100 variant-box {% if v.is_best %}best-border{% endif %}">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="badge bg-primary-subtle text-primary">{{ v.variant_name }}</span>
+                {% if v.is_best %}
+                <span class="badge bg-success-subtle text-success"><i class="fa-solid fa-trophy me-1"></i>Highest Score</span>
+                {% endif %}
+            </div>
+
+            <div class="mock-ad-box mb-3">
+                <small class="text-muted fw-semibold text-uppercase">Sponsored &bull; {{ v.platform }}</small>
+                <h6 class="text-primary fw-bold mt-1">{{ v.headline }}</h6>
+                <p class="small text-dark mb-2">{{ v.description }}</p>
+                <span class="badge bg-success-subtle text-success">{{ v.cta }}</span>
+            </div>
+
+            <!-- Score Progress -->
+            <div class="mb-3">
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                    <span>Estimated CTR Score</span>
+                    <span>{{ v.estimated_ctr_score }}/100</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-primary" style="width: {{ v.estimated_ctr_score }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Character Usage -->
+            <div class="mb-2 small">
+                <div class="d-flex justify-content-between text-muted">
+                    <span>Headline Chars</span>
+                    <span>{{ v.headline_char_count }} / {{ v.headline_limit }}</span>
+                </div>
+                <div class="progress mt-1" style="height: 5px;">
+                    <div class="progress-bar bg-info" style="width: {{ (v.headline_char_count / v.headline_limit * 100) | round }}%;"></div>
+                </div>
+            </div>
+
+            <div class="mb-3 small">
+                <div class="d-flex justify-content-between text-muted">
+                    <span>Description Chars</span>
+                    <span>{{ v.description_char_count }} / {{ v.description_limit }}</span>
+                </div>
+                <div class="progress mt-1" style="height: 5px;">
+                    <div class="progress-bar bg-info" style="width: {{ (v.description_char_count / v.description_limit * 100) | round }}%;"></div>
+                </div>
+            </div>
+
+            <div class="small text-muted mb-1">
+                <strong>Keywords:</strong> {{ v.keywords_used | join(", ") if v.keywords_used else "None" }}
+            </div>
+            <div class="small text-muted mb-1">
+                <strong>Emotional Triggers:</strong>
+                {{ v.emotional_triggers.keys() | list | join(", ") if v.emotional_triggers else "None detected" }}
+            </div>
+            <div class="small text-muted mb-3">
+                <strong>Power Words:</strong> {{ v.power_words | join(", ") if v.power_words else "None detected" }}
+            </div>
+
+            <details class="small text-muted mb-3">
+                <summary class="fw-semibold" style="cursor: pointer;">Score Breakdown</summary>
+                <ul class="mt-2 ps-3 mb-0">
+                    {% for reason in v.score_explanation %}
+                    <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+            </details>
+
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+                <button type="button" class="btn btn-sm btn-primary-custom flex-grow-1"
+                        onclick="copyText('Headline: {{ v.headline | e }}\nDescription: {{ v.description | e }}\nCTA: {{ v.cta | e }}', 'Full ad copied!')">
+                    <i class="fa-regular fa-copy me-1"></i>Copy Ad
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                        onclick="copyText('{{ v.headline | e }}', 'Headline copied!')">
+                    Headline
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                        onclick="copyText('{{ v.description | e }}', 'Description copied!')">
+                    Desc
+                </button>
+                <form action="{{ url_for('download_txt') }}" method="POST" class="d-inline">
+                    <input type="hidden" name="headline" value="{{ v.headline }}">
+                    <input type="hidden" name="description" value="{{ v.description }}">
+                    <input type="hidden" name="cta" value="{{ v.cta }}">
+                    <input type="hidden" name="platform" value="{{ v.platform }}">
+                    <input type="hidden" name="score" value="{{ v.estimated_ctr_score }}">
+                    <button type="submit" class="btn btn-sm btn-outline-primary" title="Download as TXT">
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

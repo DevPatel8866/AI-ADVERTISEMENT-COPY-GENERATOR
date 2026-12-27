@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}How It Works — AI Advertisement Copy Generator{% endblock %}
+
+{% block layout %}
+<nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-logo" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="44" height="44" style="border-radius: 10px; object-fit: cover;">
+            <span>AI Advertisement Copy Generator</span>
+        </a>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav mx-auto gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('features_page') }}">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('platforms_page') }}">Platforms</a></li>
+                <li class="nav-item"><a class="nav-link active text-white" href="{{ url_for('how_it_works_page') }}">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            </ul>
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom">Get Started <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-5 bg-light-custom min-vh-100">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-tag">SYSTEM WORKFLOW</span>
+            <h1 class="section-title">How AI Advertisement Copy Generator Works</h1>
+            <p class="text-muted mx-auto" style="max-width: 660px;">
+                A complete 7-stage pipeline from raw product details to A/B tested, character-optimized advertisement copy.
+            </p>
+        </div>
+
+        <!-- Workflow Diagram -->
+        <div class="saas-card mb-5 text-center">
+            <h6 class="fw-bold text-uppercase text-muted mb-3">End-to-End Processing Pipeline</h6>
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 small fw-semibold">
+                <span class="badge bg-primary-subtle text-primary p-2">1. User Input</span>
+                <i class="fa-solid fa-arrow-right text-muted"></i>
+                <span class="badge bg-primary-subtle text-primary p-2">2. Platform Config</span>
+                <i class="fa-solid fa-arrow-right text-muted"></i>
+                <span class="badge bg-primary-subtle text-primary p-2">3. Copy Generation</span>
+                <i class="fa-solid fa-arrow-right text-muted"></i>
+                <span class="badge bg-primary-subtle text-primary p-2">4. NLP Analysis</span>
+                <i class="fa-solid fa-arrow-right text-muted"></i>
+                <span class="badge bg-primary-subtle text-primary p-2">5. Optimization</span>
+                <i class="fa-solid fa-arrow-right text-muted"></i>
+                <span class="badge bg-primary-subtle text-primary p-2">6. A/B Variations</span>
+                <i class="fa-solid fa-arrow-right text-muted"></i>
+                <span class="badge bg-success-subtle text-success p-2">7. Final Advertisement</span>
+            </div>
+        </div>
+
+        <!-- 7 Stages -->
+        <div class="row g-4">
+            {% set stages = [
+                ("Step 1", "Enter Product Information",
+                 "Provide product name, category, main benefit, target audience, customer problem, key features, keywords, and optional offer. Each field shapes the template placeholders so copy stays relevant and factual."),
+                ("Step 2", "Select Advertising Platform",
+                 "Choose Google Ads, Facebook Ads, Instagram Ads, LinkedIn Ads, or Display Ads. platform_config.py loads the exact headline/description limits and preferred writing tone."),
+                ("Step 3", "Choose Advertisement Tone",
+                 "Select Professional, Friendly, Persuasive, Emotional, Urgent, or Creative to guide the messaging angle."),
+                ("Step 4", "Generate Advertisement",
+                 "generator.py combines your inputs with structured headline, body, and CTA templates without inventing fake statistics or testimonials."),
+                ("Step 5", "Content & NLP Analysis",
+                 "nlp_processor.py integrates missing keywords, detects 6 emotional trigger categories and 16 power words, and optimizer.py computes the rule-based Estimated CTR Score (0–100)."),
+                ("Step 6", "A/B Testing",
+                 "Three distinct variations (Variant A, B, and C) are generated, truncated cleanly at word boundaries, and ranked by score."),
+                ("Step 7", "Save, Compare & Use",
+                 "The best variant is saved to data/generated_ads.json. You can copy any variant, download it as .txt, or review analytics in the Dashboard.")
+            ] %}
+            {% for num, title, desc in stages %}
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card h-100">
+                    <div class="step-num">{{ num }}</div>
+                    <h5 class="fw-bold">{{ title }}</h5>
+                    <p class="text-muted small mb-0">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom btn-lg">
+                Launch Creation Studio <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

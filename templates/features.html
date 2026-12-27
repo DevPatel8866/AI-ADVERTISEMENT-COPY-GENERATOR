@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Features — AI Advertisement Copy Generator{% endblock %}
+
+{% block layout %}
+<nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-logo" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="44" height="44" style="border-radius: 10px; object-fit: cover;">
+            <span>AI Advertisement Copy Generator</span>
+        </a>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav mx-auto gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link active text-white" href="{{ url_for('features_page') }}">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('platforms_page') }}">Platforms</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('how_it_works_page') }}">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            </ul>
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom">Get Started <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-5 bg-light-custom min-vh-100">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-tag">COMPLETE CAPABILITIES</span>
+            <h1 class="section-title">Every Feature Explained in Detail</h1>
+            <p class="text-muted mx-auto" style="max-width: 680px;">
+                Explore how our Python, Flask, NLTK, and Pandas engine generates, optimizes, and scores your advertisements.
+            </p>
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom mt-2">Try These Features in Studio &rarr;</a>
+        </div>
+
+        {% set detailed_features = [
+            ("A. Advertisement Generation", "fa-wand-magic-sparkles",
+             "Generates complete headlines, body descriptions, and Calls To Action (CTAs) tailored to your product.",
+             "Combines your product name, benefit, audience, problem solved, and tone with structured templates in templates.py and generator.py without inventing fake claims.",
+             "Eliminates writer's block and produces ready-to-use copy in seconds.",
+             "Example: 'PyMaster Bootcamp: Job-Ready Coding Skills' + 'Enroll Today'"),
+            ("B. Multi-Platform Support", "fa-globe",
+             "Adapts copy structure, tone, and length for Google Ads, Facebook Ads, Instagram Ads, LinkedIn Ads, and Display Ads.",
+             "Reads platform rules from platform_config.py and applies platform-preferred headline/body styles.",
+             "Ensures your message matches user expectations on search, social, and display networks.",
+             "Example: LinkedIn Ads uses a 70-char professional headline; Google Ads uses a 30-char action headline."),
+            ("C. Character Limit Optimization", "fa-ruler-horizontal",
+             "Tracks character counts and prevents headlines or descriptions from exceeding platform limits.",
+             "optimizer.py measures length against platform_config.py and applies smart_truncate() at word boundaries.",
+             "Prevents awkward mid-word cutoffs and keeps ads compliant.",
+             "Example: Truncates cleanly at the last full word and appends '...' within the exact limit."),
+            ("D. Keyword Integration", "fa-key",
+             "Weaves your target keywords naturally into the advertisement description.",
+             "nlp_processor.py tokenizes text with NLTK, checks which user keywords are missing, and integrates up to 2 without repetition.",
+             "Improves ad relevance without keyword stuffing.",
+             "Example: Appends '(Python, coding)' naturally when those keywords aren't already present."),
+            ("E. Power Word Analysis", "fa-bolt",
+             "Detects persuasive marketing words in your generated copy.",
+             "Scans text against a curated list of 16 power words (Free, New, Proven, Exclusive, Premium, Powerful, Unlock, etc.).",
+             "Shows which high-impact words are driving reader attention.",
+             "Example: Detects 'Unlock' and 'Free' and awards +5 CTR score points each."),
+            ("F. Emotional Trigger Analysis", "fa-brain",
+             "Identifies psychological triggers present in the copy.",
+             "Matches words against 6 categories: Fear, Trust, Curiosity, Urgency, Belonging, and Savings & Benefits.",
+             "Helps you balance rational features with emotional appeal.",
+             "Example: 'Don't miss' triggers Urgency; 'Trusted' triggers Trust."),
+            ("G. Estimated CTR Scoring", "fa-gauge-high",
+             "Calculates a 0–100 content attractiveness score with a transparent breakdown.",
+             "Rule-based heuristic in optimizer.py evaluating power words, emotional triggers, numbers, questions, keywords, and length.",
+             "Note: This is an estimated content attractiveness score, not actual campaign CTR or a trained ML model.",
+             "Example: Base (+20) + Power Words (+10) + Triggers (+12) + Question (+8) = 50/100."),
+            ("H. A/B Testing Studio", "fa-flask",
+             "Generates 3 distinct variations (Variant A: Benefit, Variant B: Question/Feature, Variant C: Urgency/Promotional).",
+             "generate_ab_variants() scores all three and highlights the highest-scoring winner.",
+             "Lets you compare angles side by side before launching a campaign.",
+             "Example: Compare 'Try PyMaster Now' vs 'Need Job-Ready Skills?'."),
+            ("I. Advertisement Management", "fa-folder-open",
+             "Save, search, filter, copy, download as .txt, and delete generated advertisements.",
+             "storage.py persists records in data/generated_ads.json and supports search_ads() and delete_ad().",
+             "Keeps all your campaign copy organized without requiring a database.",
+             "Example: Filter saved ads by 'LinkedIn Ads' or export any variant as adcraft_copy.txt."),
+            ("J. Optimization Insights", "fa-lightbulb",
+             "Explains why an ad received its score and what elements are present.",
+             "Every variant card includes a collapsible Score Breakdown listing each awarded point.",
+             "Teaches you how to improve weak copy by adding questions, numbers, or keywords.",
+             "Example: Shows 'Uses engaging question format: +8' in the breakdown.")
+        ] %}
+
+        <div class="row g-4">
+            {% for title, icon, what, how, why, ex in detailed_features %}
+            <div class="col-lg-6">
+                <div class="saas-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="feature-icon mb-0"><i class="fa-solid {{ icon }}"></i></div>
+                        <h5 class="fw-bold mb-0">{{ title }}</h5>
+                    </div>
+                    <p class="small mb-2"><strong>What it does:</strong> {{ what }}</p>
+                    <p class="small text-muted mb-2"><strong>How it works:</strong> {{ how }}</p>
+                    <p class="small text-muted mb-2"><strong>Why it's useful:</strong> {{ why }}</p>
+                    <div class="p-2 bg-light-custom border rounded small text-primary">
+                        <i class="fa-solid fa-code me-1"></i> {{ ex }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

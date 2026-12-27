@@ -1,0 +1,96 @@
+[
+  {
+    "timestamp": "2026-12-23 09:19:45",
+    "product_name": "Python Programming Course",
+    "platform": "Google Ads",
+    "headline": "Ready for Job-Ready Skills?",
+    "description": "Designed for B.Tech Students, Python Programming Course combines live projects to...",
+    "cta": "Sign Up Now",
+    "estimated_ctr_score": 67
+  },
+  {
+    "timestamp": "2026-12-23 09:19:45",
+    "product_name": "Online Fitness Program",
+    "platform": "Facebook Ads",
+    "headline": "Act Now for Home Workouts",
+    "description": "Discover Online Fitness Program for Busy Professionals. Experience Home Workouts backed by 30-min routines.",
+    "cta": "Start Free Trial",
+    "estimated_ctr_score": 77
+  },
+  {
+    "timestamp": "2026-12-23 09:19:45",
+    "product_name": "GlowCare Skincare",
+    "platform": "Instagram Ads",
+    "headline": "Act Now for Clear Skin",
+    "description": "Discover GlowCare Skincare for Young Adults. Experience Clear Skin backed by natural ingredients.",
+    "cta": "Get Started",
+    "estimated_ctr_score": 58
+  },
+  {
+    "timestamp": "2026-12-23 09:19:45",
+    "product_name": "GrowthPulse Agency",
+    "platform": "LinkedIn Ads",
+    "headline": "Act Now for More Leads",
+    "description": "Discover GrowthPulse Agency for Small Businesses. Experience More Leads backed by SEO and ad...",
+    "cta": "Learn More",
+    "estimated_ctr_score": 53
+  },
+  {
+    "timestamp": "2026-12-23 09:19:45",
+    "product_name": "Data Alcott AI Internship",
+    "platform": "Display Ads",
+    "headline": "Don't Miss Data Alcott AI...",
+    "description": "Discover Data Alcott AI Internship for IT Students. Experience Hands-on AI Experience...",
+    "cta": "Enroll Today",
+    "estimated_ctr_score": 64
+  },
+  {
+    "timestamp": "2026-12-23 09:26:07",
+    "product_name": "Education",
+    "platform": "Display Ads",
+    "headline": "Don't Miss Education",
+    "description": "Discover Education for BCA students. Experience Students backed by mentor, projects...",
+    "cta": "Get Started",
+    "estimated_ctr_score": 64
+  },
+  {
+    "timestamp": "2026-12-23 09:26:26",
+    "product_name": "Education",
+    "platform": "Display Ads",
+    "headline": "Don't Miss Education",
+    "description": "Discover Education for BCA students. Experience Students backed by mentor, projects...",
+    "cta": "Get Started",
+    "estimated_ctr_score": 64
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-12-23 09:31:43",
+    "product_name": "AdCraft Test",
+    "platform": "LinkedIn Ads",
+    "tone": "Professional",
+    "headline": "Ready for Fast Ad Copy?",
+    "description": "Designed for Marketers, AdCraft Test combines AI templates to bring you Fast Ad Copy (ads).",
+    "cta": "Book a Demo",
+    "keywords_used": [
+      "copy",
+      "ads"
+    ],
+    "estimated_ctr_score": 61
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-12-26 15:02:03",
+    "product_name": "PyMaster Bootcamp",
+    "platform": "Google Ads",
+    "tone": "Professional",
+    "headline": "Ready for Job-Ready Coding...",
+    "description": "Designed for B.Tech IT Students, PyMaster Bootcamp combines live projects and mentor...",
+    "cta": "Sign Up Now",
+    "keywords_used": [
+      "coding",
+      "Python",
+      "career"
+    ],
+    "estimated_ctr_score": 64
+  }
+]

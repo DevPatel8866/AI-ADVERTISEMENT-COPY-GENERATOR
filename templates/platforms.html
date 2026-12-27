@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Platforms — AI Advertisement Copy Generator{% endblock %}
+
+{% block layout %}
+<nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-logo" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="44" height="44" style="border-radius: 10px; object-fit: cover;">
+            <span>AI Advertisement Copy Generator</span>
+        </a>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav mx-auto gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('features_page') }}">Features</a></li>
+                <li class="nav-item"><a class="nav-link active text-white" href="{{ url_for('platforms_page') }}">Platforms</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('how_it_works_page') }}">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            </ul>
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom">Get Started <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-5 bg-light-custom min-vh-100">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-tag">MULTI-CHANNEL ARCHITECTURE</span>
+            <h1 class="section-title">5 Supported Advertising Platforms</h1>
+            <p class="text-muted mx-auto" style="max-width: 660px;">
+                Switch between platforms below to inspect configured character limits, supported fields, and live preview formatting.
+            </p>
+        </div>
+
+        <!-- Interactive Platform Switcher -->
+        <div class="saas-card mb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <h5 class="fw-bold mb-0">Interactive Platform Explorer</h5>
+                <div class="btn-group flex-wrap" role="group">
+                    {% for p in platforms %}
+                    <button type="button" class="btn btn-sm btn-outline-primary platform-tab-btn {% if loop.first %}active{% endif %}"
+                            onclick="selectPlatformTab('{{ p }}', this)">
+                        {{ p }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <h4 class="fw-bold" id="expTitle">Google Ads</h4>
+                    <p class="text-muted small" id="expTone"></p>
+                    <ul class="small text-dark mb-3">
+                        <li><strong>Headline Limit:</strong> <span id="expHLimit">30</span> characters</li>
+                        <li><strong>Description Limit:</strong> <span id="expDLimit">90</span> characters</li>
+                        <li><strong>Structure:</strong> <span id="expStructure"></span></li>
+                    </ul>
+                    <a href="{{ url_for('create_ad', platform='Google Ads') }}" id="expCtaLink" class="btn btn-primary-custom btn-sm">
+                        Create Ad for Google Ads &rarr;
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div id="expPreviewBox" class="mock-ad-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Platform Sections -->
+        <div class="row g-4">
+            {% set p_icons = {
+                "Google Ads": "fa-brands fa-google",
+                "Facebook Ads": "fa-brands fa-facebook",
+                "Instagram Ads": "fa-brands fa-instagram",
+                "LinkedIn Ads": "fa-brands fa-linkedin",
+                "Display Ads": "fa-solid fa-rectangle-ad"
+            } %}
+            {% for p in platforms %}
+            <div class="col-md-6 col-lg-4">
+                <div class="platform-card h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="platform-icon"><i class="{{ p_icons.get(p, 'fa-solid fa-bullhorn') }}"></i></div>
+                        <div>
+                            <h5 class="mb-0">{{ p }}</h5>
+                            <small class="text-muted">Headline: {{ platform_configs[p].headline_limit }} | Desc: {{ platform_configs[p].description_limit }}</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-2"><strong>Tone:</strong> {{ platform_configs[p].tone }}</p>
+                    <p class="text-muted small flex-grow-1"><strong>Format:</strong> {{ platform_configs[p].structure }}</p>
+                    <a href="{{ url_for('create_ad', platform=p) }}" class="btn btn-sm btn-outline-primary mt-2">
+                        Create for {{ p }} &rarr;
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const PLATFORM_DATA = {{ platform_configs | tojson }};
+function selectPlatformTab(name, btn) {
+    document.querySelectorAll(".platform-tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const cfg = PLATFORM_DATA[name];
+    document.getElementById("expTitle").textContent = name;
+    document.getElementById("expTone").textContent = cfg.tone;
+    document.getElementById("expHLimit").textContent = cfg.headline_limit;
+    document.getElementById("expDLimit").textContent = cfg.description_limit;
+    document.getElementById("expStructure").textContent = cfg.structure;
+    const link = document.getElementById("expCtaLink");
+    link.href = `/create?platform=${encodeURIComponent(name)}`;
+    link.textContent = `Create Ad for ${name} →`;
+
+    document.getElementById("expPreviewBox").innerHTML = `
+        <small class="text-success fw-semibold">Sponsored &bull; ${name}</small>
+        <h6 class="text-primary fw-bold mt-1 mb-1">PyMaster: Job-Ready Skills</h6>
+        <p class="small text-muted mb-2">Master Python with live projects and mentor support. Built for B.Tech students.</p>
+        <span class="badge bg-dark">Enroll Today</span>
+    `;
+}
+document.addEventListener("DOMContentLoaded", () => selectPlatformTab("Google Ads", document.querySelector(".platform-tab-btn")));
+</script>
+{% endblock %}

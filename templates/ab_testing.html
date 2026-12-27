@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}A/B Testing Studio — AdCraft AI{% endblock %}
+{% block page_title %}A/B Testing Studio{% endblock %}
+
+{% block content %}
+{% if variants %}
+<div class="saas-card mb-4">
+    <h5 class="fw-bold mb-1">A/B Testing Comparison for "{{ form_data.product_name }}"</h5>
+    <p class="text-muted small mb-0">
+        Comparing Benefit-focused, Emotional/Question-focused, and Action/Urgency-focused variants.
+        <strong>Disclaimer:</strong> Estimated CTR Score is a rule-based content attractiveness score, not actual campaign performance.
+    </p>
+</div>
+
+<div class="saas-card">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Metric</th>
+                    {% for v in variants %}
+                    <th>
+                        {{ v.variant_name }}
+                        {% if v.is_best %}<span class="badge bg-success ms-1">Winner</span>{% endif %}
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-semibold">Headline</td>
+                    {% for v in variants %}<td>{{ v.headline }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Description</td>
+                    {% for v in variants %}<td>{{ v.description }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td class="fw-semibold">CTA</td>
+                    {% for v in variants %}<td><span class="badge bg-primary-subtle text-primary">{{ v.cta }}</span></td>{% endfor %}
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Estimated CTR Score</td>
+                    {% for v in variants %}<td class="fw-bold text-primary">{{ v.estimated_ctr_score }} / 100</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Character Counts</td>
+                    {% for v in variants %}
+                    <td class="small">H: {{ v.headline_char_count }}/{{ v.headline_limit }} | D: {{ v.description_char_count }}/{{ v.description_limit }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Power Words</td>
+                    {% for v in variants %}
+                    <td class="small">{{ v.power_words | join(", ") if v.power_words else "None" }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Emotional Triggers</td>
+                    {% for v in variants %}
+                    <td class="small">{{ v.emotional_triggers.keys() | list | join(", ") if v.emotional_triggers else "None" }}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="saas-card text-center py-5">
+    <i class="fa-solid fa-flask fa-3x text-muted mb-3"></i>
+    <h5>No Active A/B Test Yet</h5>
+    <p class="text-muted">Generate an advertisement in the Creation Studio to compare 3 A/B testing variants side by side.</p>
+    <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom">Open Creation Studio</a>
+</div>
+{% endif %}
+{% endblock %}

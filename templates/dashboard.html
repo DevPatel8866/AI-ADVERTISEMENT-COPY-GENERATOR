@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AdCraft AI{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="welcome-banner mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Welcome to AdCraft AI Studio</h2>
+        <p class="mb-0 opacity-75">Monitor your generated advertisement copy, A/B variants, and platform performance.</p>
+    </div>
+    <a href="{{ url_for('create_ad') }}" class="btn btn-light fw-semibold text-primary">
+        <i class="fa-solid fa-plus me-1"></i> Create New Advertisement
+    </a>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-primary-subtle text-primary"><i class="fa-solid fa-rectangle-ad"></i></div>
+            <div>
+                <div class="kpi-value">{{ summary.total_ads }}</div>
+                <div class="kpi-label">Total Ads Generated</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-info-subtle text-info"><i class="fa-solid fa-flask"></i></div>
+            <div>
+                <div class="kpi-value">{{ summary.total_variations }}</div>
+                <div class="kpi-label">Total Variations Created</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-success-subtle text-success"><i class="fa-solid fa-gauge-high"></i></div>
+            <div>
+                <div class="kpi-value">{{ summary.average_ctr_score }}<small class="fs-6 text-muted">/100</small></div>
+                <div class="kpi-label">Avg. Estimated CTR</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-warning-subtle text-warning"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+                <div class="kpi-value fs-5">{{ summary.most_used_platform }}</div>
+                <div class="kpi-label">Most Used Platform</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if summary.has_data %}
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="saas-card h-100">
+            <h5 class="fw-bold mb-3">Generation Activity</h5>
+            <canvas id="dashActivityChart" height="140"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="saas-card h-100">
+            <h5 class="fw-bold mb-3">Platform Distribution</h5>
+            <canvas id="dashPlatformChart" height="180"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="saas-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Recent Advertisements</h5>
+        <a href="{{ url_for('my_ads') }}" class="btn btn-sm btn-outline-primary">View All</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Product</th>
+                    <th>Platform</th>
+                    <th>Headline</th>
+                    <th>Est. CTR</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ad in summary.recent_ads %}
+                <tr>
+                    <td class="fw-semibold">{{ ad.product_name }}</td>
+                    <td><span class="badge bg-primary-subtle text-primary">{{ ad.platform }}</span></td>
+                    <td class="text-truncate" style="max-width: 260px;">{{ ad.headline }}</td>
+                    <td><span class="badge bg-success-subtle text-success">{{ ad.estimated_ctr_score }}/100</span></td>
+                    <td class="text-muted small">{{ ad.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="saas-card text-center py-5">
+    <i class="fa-solid fa-chart-simple fa-3x text-muted mb-3"></i>
+    <h5>No Advertisements Generated Yet</h5>
+    <p class="text-muted">Create your first advertisement in the Studio to see real-time analytics and charts.</p>
+    <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom">Create First Ad</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if summary.has_data %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    new Chart(document.getElementById("dashActivityChart"), {
+        type: "bar",
+        data: {
+            labels: {{ summary.activity_labels | tojson }},
+            datasets: [{
+                label: "Ads Generated",
+                data: {{ summary.activity_values | tojson }},
+                backgroundColor: "#7957FF",
+                borderRadius: 6
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById("dashPlatformChart"), {
+        type: "doughnut",
+        data: {
+            labels: {{ summary.platform_labels | tojson }},
+            datasets: [{
+                data: {{ summary.platform_values | tojson }},
+                backgroundColor: ["#7957FF", "#3987FF", "#10B981", "#F59E0B", "#EC4899"]
+            }]
+        },
+        options: { responsive: true }
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

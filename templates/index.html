@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}AI Advertisement Copy Generator{% endblock %}
+{% block body_class %}landing-body{% endblock %}
+
+{% block layout %}
+<!-- Landing Navbar -->
+<nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-logo" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="AI Advertisement Copy Generator Logo" width="52" height="52" style="border-radius: 12px; object-fit: cover;">
+            <span>AI Advertisement Copy Generator</span>
+        </a>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="landingNav">
+            <ul class="navbar-nav mx-auto gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('features_page') }}">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('platforms_page') }}">Platforms</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('how_it_works_page') }}">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            </ul>
+            <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom">
+                Get Started <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="landing-hero">
+    <div class="hero-glow"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1 class="hero-title">Turn Ideas Into High-Converting Advertisements.</h1>
+                <p class="hero-subtitle">
+                    Create platform-ready advertising copy with intelligent generation, keyword optimization, and performance-focused variations.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{{ url_for('create_ad') }}" class="btn btn-primary-custom btn-lg">
+                        Start Creating <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg">
+                        Explore Features
+                    </a>
+                </div>
+                <div class="hero-metrics mt-4 pt-3">
+                    <div><strong>5</strong><span>Ad Platforms</span></div>
+                    <div><strong>3x</strong><span>A/B Variants</span></div>
+                    <div><strong>{{ summary.total_ads }}</strong><span>Ads Generated</span></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-preview-card">
+                    <div class="preview-header justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="ms-2 text-muted small fw-semibold">Interactive Workspace Demo</span>
+                        </div>
+                        <span class="badge bg-success-subtle text-success" id="demoCtrBadge">Est. CTR: 67/100</span>
+                    </div>
+                    <div class="d-flex gap-2 mb-3 flex-wrap">
+                        <select id="demoPlatform" class="form-select form-select-sm w-auto" onchange="runInteractiveDemo()">
+                            {% for p in platforms %}
+                            <option value="{{ p }}">{{ p }}</option>
+                            {% endfor %}
+                        </select>
+                        <select id="demoTone" class="form-select form-select-sm w-auto" onchange="runInteractiveDemo()">
+                            <option value="Professional">Professional</option>
+                            <option value="Persuasive">Persuasive</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Friendly">Friendly</option>
+                        </select>
+                        <select id="demoVariantIdx" class="form-select form-select-sm w-auto" onchange="renderDemoVariant()">
+                            <option value="0">Variant A (Benefit)</option>
+                            <option value="1">Variant B (Question)</option>
+                            <option value="2">Variant C (Urgency)</option>
+                        </select>
+                    </div>
+                    <div class="preview-body">
+                        <div class="mock-ad-box">
+                            <small class="text-success fw-semibold" id="demoPlatformLabel">Google Ads &bull; Sponsored</small>
+                            <h5 class="text-primary fw-bold mt-1 mb-1" id="demoHeadline">Try PyMaster Bootcamp Now</h5>
+                            <p class="text-muted small mb-2" id="demoDesc">
+                                Tired of lack of practical coding experience? PyMaster Bootcamp helps B.Tech IT Students...
+                            </p>
+                            <span class="badge bg-dark" id="demoCta">Enroll Today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Overview & What Can You Create -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <span class="section-tag">PRODUCT OVERVIEW</span>
+                <h2 class="section-title">Built for Marketers, Startups &amp; Creators</h2>
+                <p class="text-muted mt-3">
+                    Writing platform-compliant ad copy manually takes hours. <strong>AI Advertisement Copy Generator</strong>
+                    eliminates guesswork by turning your product details into structured, character-optimized headlines,
+                    descriptions, and Calls To Action (CTAs) tailored to each network.
+                </p>
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ url_for('features_page') }}" class="btn btn-outline-primary">Explore All Features &rarr;</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Open Dashboard</a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <h5 class="fw-bold mb-3">What Can You Create?</h5>
+                <div class="row g-3">
+                    {% set ad_types = [
+                        ("Promotional Ads", "Drive awareness and clicks for new launches or events."),
+                        ("Product Ads", "Highlight key features and benefits for e-commerce or SaaS."),
+                        ("Service Ads", "Promote consulting, agencies, coaching, and courses."),
+                        ("Discount & Offer Ads", "Feature limited-time deals, free trials, or early-bird pricing."),
+                        ("Brand Awareness Ads", "Build trust with conversational, audience-focused messaging."),
+                        ("Lead Generation Ads", "Capture B2B demos, sign-ups, and consultation requests."),
+                        ("App Promotion Ads", "Encourage downloads with punchy, action-oriented CTAs.")
+                    ] %}
+                    {% for title, desc in ad_types %}
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 h-100 bg-light-custom">
+                            <div class="fw-bold small text-dark">{{ title }}</div>
+                            <div class="text-muted" style="font-size: 0.82rem;">{{ desc }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="features" class="py-5 bg-light-custom">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-tag">CAPABILITIES</span>
+            <h2 class="section-title">Everything You Need for High-Converting Copy</h2>
+            <p class="text-muted mx-auto" style="max-width: 620px;">
+                Built with Python, Flask, NLTK, and Pandas to deliver structured, platform-compliant advertisement copy.
+            </p>
+        </div>
+        <div class="row g-4">
+            {% set features = [
+                ("fa-wand-magic-sparkles", "AI Advertisement Generation", "Generate tailored headlines, descriptions, and CTAs from your product details."),
+                ("fa-globe", "Multi-Platform Support", "Dedicated rules and tones for Google, Facebook, Instagram, LinkedIn, and Display Ads."),
+                ("fa-flask", "A/B Testing Studio", "Compare Benefit, Emotional, and Action-focused variants side by side."),
+                ("fa-ruler-horizontal", "Smart Character Optimization", "Word-boundary truncation ensures your copy never exceeds configured limits."),
+                ("fa-key", "Keyword Integration", "NLTK-powered preprocessing weaves your target keywords naturally into copy."),
+                ("fa-brain", "Emotional Trigger Analysis", "Detects Fear, Trust, Curiosity, Urgency, Belonging, and Savings triggers."),
+                ("fa-gauge-high", "Estimated CTR Scoring", "Transparent rule-based 0-100 attractiveness score with clear explanations."),
+                ("fa-chart-pie", "Real-Time Analytics", "Track generation history, platform usage, and top-performing copy via Pandas.")
+            ] %}
+            {% for icon, title, desc in features %}
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon"><i class="fa-solid {{ icon }}"></i></div>
+                    <h5>{{ title }}</h5>
+                    <p>{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Supported Platforms -->
+<section id="platforms" class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-tag">MULTI-CHANNEL</span>
+            <h2 class="section-title">Optimized for 5 Major Advertising Platforms</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% set p_icons = {
+                "Google Ads": "fa-brands fa-google",
+                "Facebook Ads": "fa-brands fa-facebook",
+                "Instagram Ads": "fa-brands fa-instagram",
+                "LinkedIn Ads": "fa-brands fa-linkedin",
+                "Display Ads": "fa-solid fa-rectangle-ad"
+            } %}
+            {% for p in platforms %}
+            <div class="col-md-6 col-lg-4">
+                <div class="platform-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="platform-icon"><i class="{{ p_icons.get(p, 'fa-solid fa-bullhorn') }}"></i></div>
+                        <div>
+                            <h5 class="mb-0">{{ p }}</h5>
+                            <small class="text-muted">Headline: {{ platform_configs[p].headline_limit }} | Desc: {{ platform_configs[p].description_limit }}</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-0">{{ platform_configs[p].tone }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="py-5 bg-light-custom">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-tag">WORKFLOW</span>
+            <h2 class="section-title">How AdCraft AI Works</h2>
+        </div>
+        <div class="row g-4">
+            {% set steps = [
+                ("01", "Enter Product Info", "Provide your product name, benefit, audience, problem solved, and keywords."),
+                ("02", "Select Platform & Tone", "Choose from 5 ad platforms and 6 distinct marketing tones."),
+                ("03", "Generate Variations", "Instantly create 3 A/B variants with NLP analysis and character optimization."),
+                ("04", "Compare & Export", "Pick the highest-scoring copy, copy to clipboard, or download as TXT.")
+            ] %}
+            {% for num, title, desc in steps %}
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-num">{{ num }}</div>
+                    <h5>{{ title }}</h5>
+                    <p class="text-muted small mb-0">{{ desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta text-center text-white">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-3">Ready to Launch Better Performing Ads?</h2>
+        <p class="text-light opacity-75 mb-4">Open the Creation Studio and generate your first A/B tested campaign in seconds.</p>
+        <a href="{{ url_for('create_ad') }}" class="btn btn-light btn-lg fw-semibold text-primary">
+            Launch Creation Studio <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5 class="text-white fw-bold">AI Advertisement Copy Generator</h5>
+                <p class="small text-muted">
+                    AI Advertisement Copy Generator built for Internship Task ID: <strong>AI-CM-004</strong> at Data Alcott Systems.
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <h6 class="text-white fw-semibold">Navigation</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('create_ad') }}">Creation Studio</a></li>
+                    <li><a href="{{ url_for('templates_page') }}">Templates</a></li>
+                    <li><a href="{{ url_for('analytics') }}">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h6 class="text-white fw-semibold">Supported Platforms</h6>
+                <p class="small text-muted mb-0">Google Ads, Facebook Ads, Instagram Ads, LinkedIn Ads, Display Ads</p>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let demoVariants = [];
+async function runInteractiveDemo() {
+    const platform = document.getElementById("demoPlatform").value;
+    const tone = document.getElementById("demoTone").value;
+    try {
+        const res = await fetch("/api/preview-sample", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ platform, tone })
+        });
+        const data = await res.json();
+        demoVariants = data.variants || [];
+        renderDemoVariant();
+    } catch (e) { console.error(e); }
+}
+function renderDemoVariant() {
+    if (!demoVariants.length) return;
+    const idx = parseInt(document.getElementById("demoVariantIdx").value, 10) || 0;
+    const v = demoVariants[idx] || demoVariants[0];
+    document.getElementById("demoPlatformLabel").textContent = `${v.platform} • Sponsored`;
+    document.getElementById("demoHeadline").textContent = v.headline;
+    document.getElementById("demoDesc").textContent = v.description;
+    document.getElementById("demoCta").textContent = v.cta;
+    document.getElementById("demoCtrBadge").textContent = `Est. CTR: ${v.estimated_ctr_score}/100`;
+}
+document.addEventListener("DOMContentLoaded", runInteractiveDemo);
+</script>
+{% endblock %}
